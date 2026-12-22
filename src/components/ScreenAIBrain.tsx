@@ -21,23 +21,23 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
   };
 
   return (
-    <div className="flex flex-col w-full min-h-screen bg-[#0b0f17] text-[#f8fafc] pb-32">
+    <div className="flex flex-col w-full min-h-screen bg-[#090d16] text-[#f8fafc] pb-28">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-[#0b0f17]/95 backdrop-blur-xl border-b border-[#1a2333]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between">
+      <header className="sticky top-0 z-30 bg-[#090d16]/90 backdrop-blur-xl border-b border-slate-800/80">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0284c7] to-[#a855f7] flex items-center justify-center text-white shadow-sm">
-              <span className="material-symbols-outlined text-[20px]">neurology</span>
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-purple-500 flex items-center justify-center text-white shadow-sm">
+              <span className="material-symbols-outlined text-[19px]">neurology</span>
             </div>
             <div>
-              <h1 className="text-lg font-bold text-[#f8fafc] tracking-tight">Your Aura Brain</h1>
-              <p className="text-xs text-[#94a3b8]">Personal meeting intelligence & memory</p>
+              <h1 className="text-base sm:text-lg font-bold text-[#f8fafc] tracking-tight">AI Brain</h1>
+              <p className="text-xs text-slate-400">Meeting memory & personal knowledge index</p>
             </div>
           </div>
 
           <button
             onClick={() => onAskAura()}
-            className="px-3.5 py-1.5 rounded-xl bg-[#0284c7]/20 hover:bg-[#0284c7]/30 text-xs font-semibold text-[#38bdf8] border border-[#38bdf8]/30 flex items-center gap-1.5 transition-all"
+            className="px-3.5 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-xs font-semibold text-[#38bdf8] border border-sky-500/30 flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">chat</span>
             <span>Ask Aura</span>
@@ -46,22 +46,22 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5 space-y-6">
-        {/* Private AI Context Callout Banner */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#111927] to-[#161d2d] border border-[#233149] shadow-sm flex items-start sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-[#38bdf8]/10 text-[#38bdf8] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-              <span className="material-symbols-outlined text-[20px]">shield</span>
+      <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5 space-y-5">
+        {/* Encrypted Memory Banner */}
+        <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl bg-sky-500/10 text-[#38bdf8] flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[18px]">shield</span>
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#f8fafc]">Private AI Context</h3>
-              <p className="text-xs text-[#94a3b8] mt-0.5 leading-relaxed">
-                Your meeting knowledge is kept separate from other users. Data is encrypted and accessible only to you.
+              <h3 className="text-xs sm:text-sm font-bold text-[#f8fafc]">Private Knowledge Vault</h3>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Your meeting transcriptions and decision indexes are encrypted and isolated to your workspace.
               </p>
             </div>
           </div>
 
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#38bdf8]/10 text-[#38bdf8] border border-[#38bdf8]/20 shrink-0">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-[#38bdf8] border border-sky-500/20 shrink-0">
             Encrypted
           </span>
         </div>
@@ -72,16 +72,16 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
             { id: 'all' as const, label: 'Overview' },
             { id: 'context' as const, label: 'Recent Context' },
             { id: 'decisions' as const, label: 'Decisions' },
-            { id: 'people' as const, label: 'Important People' },
+            { id: 'people' as const, label: 'Collaborators' },
             { id: 'projects' as const, label: 'Projects' }
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all shrink-0 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-[#1e293b] text-[#38bdf8] border border-[#38bdf8]/40'
-                  : 'bg-[#111927] text-[#94a3b8] hover:text-[#f8fafc] border border-[#1e293b]'
+                  ? 'bg-slate-800 text-[#38bdf8] border border-sky-500/40 shadow-xs'
+                  : 'bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-slate-800/80'
               }`}
             >
               {tab.label}
@@ -93,31 +93,29 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
         {(activeTab === 'all' || activeTab === 'context') && (
           <section className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">schedule</span>
-                <h2 className="text-sm font-bold text-[#f8fafc]">Recent Context</h2>
-              </div>
-              <span className="text-xs text-[#94a3b8]">Live memory threads</span>
+              <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                Recent Memory Threads
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {BRAIN_SECTIONS.recentContext.map((ctx, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-2xl bg-[#111927] border border-[#1e293b] hover:border-[#2b3a52] transition-all flex flex-col justify-between space-y-2"
+                  className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col justify-between space-y-2"
                 >
                   <div>
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-[#38bdf8]">
                       {ctx.time}
                     </span>
                     <h3 className="text-xs font-bold text-[#f8fafc] mt-1">{ctx.title}</h3>
-                    <p className="text-xs text-[#94a3b8] mt-1.5 leading-relaxed">{ctx.summary}</p>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{ctx.summary}</p>
                   </div>
                   <button
                     onClick={() => onAskAura(`Tell me more about ${ctx.title}`)}
-                    className="text-left text-xs font-medium text-[#38bdf8] hover:underline pt-2"
+                    className="text-left text-xs font-medium text-[#38bdf8] hover:underline pt-2 cursor-pointer"
                   >
-                    Query context →
+                    Query thread →
                   </button>
                 </div>
               ))}
@@ -129,26 +127,25 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
         {(activeTab === 'all' || activeTab === 'decisions') && (
           <section className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-[#c084fc]">gavel</span>
-                <h2 className="text-sm font-bold text-[#f8fafc]">Decisions Index</h2>
-              </div>
-              <span className="text-xs text-[#94a3b8]">{BRAIN_SECTIONS.decisions.length} recorded</span>
+              <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                Decisions Index
+              </h2>
+              <span className="text-xs text-slate-400">{BRAIN_SECTIONS.decisions.length} recorded</span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {BRAIN_SECTIONS.decisions.map((dec, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-[#111927] border border-[#1e293b] flex items-start justify-between gap-3 text-xs"
+                  className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start justify-between gap-3 text-xs"
                 >
                   <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-[16px] text-[#38bdf8] mt-0.5 shrink-0">
+                    <span className="material-symbols-outlined text-[16px] text-purple-400 mt-0.5 shrink-0">
                       verified
                     </span>
                     <div>
                       <p className="text-[#f8fafc] font-medium">{dec.text}</p>
-                      <p className="text-[11px] text-[#94a3b8] mt-0.5">
+                      <p className="text-[11px] text-slate-400 mt-0.5">
                         {dec.meeting} · {dec.date}
                       </p>
                     </div>
@@ -156,7 +153,7 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
 
                   <button
                     onClick={() => onShowToast('Decision copied to clipboard')}
-                    className="text-[#94a3b8] hover:text-[#38bdf8] text-[11px] shrink-0"
+                    className="text-slate-400 hover:text-[#38bdf8] text-[11px] shrink-0 cursor-pointer"
                   >
                     Copy
                   </button>
@@ -171,22 +168,21 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Projects */}
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">folder</span>
-                <h2 className="text-sm font-bold text-[#f8fafc]">Projects</h2>
-              </div>
+              <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                Active Projects
+              </h2>
 
-              <div className="p-4 rounded-2xl bg-[#111927] border border-[#1e293b] space-y-2.5">
+              <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
                 {BRAIN_SECTIONS.projects.map((proj, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#162032] transition-colors"
+                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-800/50 transition-colors"
                   >
                     <div>
                       <h4 className="text-xs font-semibold text-[#f8fafc]">{proj.name}</h4>
-                      <p className="text-[11px] text-[#94a3b8]">Active {proj.lastActive}</p>
+                      <p className="text-[11px] text-slate-400">Active {proj.lastActive}</p>
                     </div>
-                    <span className="px-2 py-0.5 rounded-md bg-[#141d2e] text-xs font-medium text-[#38bdf8] border border-[#223049]">
+                    <span className="px-2 py-0.5 rounded-md bg-slate-800 text-xs font-medium text-[#38bdf8] border border-slate-700">
                       {proj.meetingsCount} meetings
                     </span>
                   </div>
@@ -196,18 +192,17 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
 
             {/* Topics */}
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">label</span>
-                <h2 className="text-sm font-bold text-[#f8fafc]">Topics & Tags</h2>
-              </div>
+              <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                Indexed Topics
+              </h2>
 
-              <div className="p-4 rounded-2xl bg-[#111927] border border-[#1e293b]">
+              <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
                 <div className="flex flex-wrap gap-2">
                   {BRAIN_SECTIONS.topics.map((t, idx) => (
                     <button
                       key={idx}
                       onClick={() => onAskAura(`What did we discuss about ${t}?`)}
-                      className="px-3 py-1.5 rounded-xl bg-[#162032] hover:bg-[#1f2b40] text-xs font-medium text-[#cbd5e1] hover:text-[#38bdf8] border border-[#233149] transition-all"
+                      className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 hover:text-[#38bdf8] border border-slate-700 transition-all cursor-pointer"
                     >
                       #{t}
                     </button>
@@ -218,32 +213,26 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
           </section>
         )}
 
-        {/* SECTION: Important People */}
+        {/* SECTION: Frequent Collaborators */}
         {(activeTab === 'all' || activeTab === 'people') && (
           <section className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">group</span>
-                <h2 className="text-sm font-bold text-[#f8fafc]">Important People</h2>
-              </div>
-              <span className="text-xs text-[#94a3b8]">Frequent meeting collaborators</span>
-            </div>
+            <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              Collaborators
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               {BRAIN_SECTIONS.importantPeople.map((person, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-2xl bg-[#111927] border border-[#1e293b] flex items-center gap-3"
+                  className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-center gap-3"
                 >
-                  <img
-                    src={person.avatar}
-                    alt={person.name}
-                    className="w-10 h-10 rounded-full object-cover border border-[#223049]"
-                  />
+                  <div className="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 font-bold text-xs shrink-0">
+                    {person.name.split(' ').map(n => n[0]).join('')}
+                  </div>
                   <div className="min-w-0">
                     <h4 className="text-xs font-bold text-[#f8fafc] truncate">{person.name}</h4>
-                    <p className="text-[11px] text-[#94a3b8] truncate">{person.role}</p>
-                    <span className="text-[10px] text-[#38bdf8]">{person.meetingsShared} meetings shared</span>
+                    <p className="text-[11px] text-slate-400 truncate">{person.role}</p>
+                    <span className="text-[10px] text-[#38bdf8]">{person.meetingsShared} meetings</span>
                   </div>
                 </div>
               ))}
@@ -254,26 +243,25 @@ export const ScreenAIBrain: React.FC<ScreenAIBrainProps> = ({
         {/* SECTION: Preferences */}
         {activeTab === 'all' && (
           <section className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">tune</span>
-              <h2 className="text-sm font-bold text-[#f8fafc]">AI Brain Preferences</h2>
-            </div>
+            <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              AI Configuration
+            </h2>
 
-            <div className="p-4 rounded-2xl bg-[#111927] border border-[#1e293b] space-y-3">
+            <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
               {preferences.map((pref, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between py-2 border-b border-[#1a2333] last:border-none"
+                  className="flex items-center justify-between py-2 border-b border-slate-800/80 last:border-none"
                 >
                   <div>
                     <h4 className="text-xs font-semibold text-[#f8fafc]">{pref.label}</h4>
-                    <p className="text-[11px] text-[#94a3b8]">{pref.desc}</p>
+                    <p className="text-[11px] text-slate-400">{pref.desc}</p>
                   </div>
                   <input
                     type="checkbox"
                     checked={pref.enabled}
                     onChange={() => togglePreference(idx)}
-                    className="w-4 h-4 accent-[#0284c7] cursor-pointer"
+                    className="w-4 h-4 accent-sky-500 cursor-pointer"
                   />
                 </div>
               ))}

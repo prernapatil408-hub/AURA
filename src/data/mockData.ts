@@ -2,7 +2,7 @@ export interface MeetingParticipant {
   id: string;
   name: string;
   role: string;
-  avatar: string;
+  avatar?: string;
   isHost?: boolean;
   isMuted?: boolean;
   isVideoOff?: boolean;
@@ -54,22 +54,9 @@ export interface CopilotMessage {
   actions?: string[];
 }
 
-export interface ActionItemRecord {
-  id: string;
-  title: string;
-  meetingTitle: string;
-  meetingDate: string;
-  assignedTo: string;
-  dueDate: string;
-  priority: 'High' | 'Medium' | 'Low';
-  status: 'pending' | 'completed';
-}
-
 export const BRAND_ASSETS = {
   logo: 'https://lh3.googleusercontent.com/aida/AEtjO1WYZZ1EqEQkIKaJfSBRLb84iDRvv_YvM-Df3CjgtY0QXYOSjnZ6hxlJEhTBI2uhxre9sBMwHQB5b1zBqkPI4Tqr5zZ-NLbqYmrBhZC2_3erl-pwHsPf09iz6VmiH3yNAOlolKrS-mpA1HnxPDm2uUUYEjp5vj1uJiv8u60LcyUdy_iG_O6IO35doZd0Yr60cdyVQRXJyb4ZDCubGXZ-Tp0o4mvQan9BkPs9WuKE3gdS16AKj5-_EMMckPN8',
-  userProfile: 'https://lh3.googleusercontent.com/aida/AEtjO1UZtBylDoJeNa4wrPfX3L8P5O-VdtdhamzWfNerZWMSw7ZbnQhXf5FhOxXNMc8cE23CFGxVT_B2fdGWd6vEwL0UlrzWQmnyfS_jKcdtKcEct0xxbYMj84a3l_IOQ7-To-7XO0STHNW8esD3o18Ixdz1o8vMa4vz2lmJarOVRX3Yiy9DuJKYbK75dTo62Ve5PwJpE4w8GEWaSZhefPgVkkFHffY7OtKpY9rwK4H20ud2R0_w_aOrzf0GJbOS',
-  speakerSarah: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAqYCYGLdQP0NF-RA3_SMBeAVobgm7ffl3hs0tBjm_Ck4hCiK_3GzdB5bn-5nrLDm24bl-GUiruACRiH-DiNYa7-C1Q8amg1xHi0QLQq3e0zs12AyV6DTlWT8z88oToVPnxfjjgnx7eLY7x510QUbMZfhl9BoEYmlc49MBfLxxmKzLyxIXu5qCiCLjVXpGHDHeoG_jmD34WGrpLZLzMlCsWU22F9_yiKN4fK2NV4XE6quZK4UYXdeKpzw',
-  attendeeAlex: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBHJjtfw7u0lnJ6T1oHQWbSkX-1cd9zIbKxfenC-WisGWxOfp0tV8cD2q2O0bSRi2f_IYiPuOYO2ZMfsjF3Ml89Z_5Vmhdk1IQ4028PPLNI5tCX7Tv0Yw1KUMGFnuXPUEQu2cpRE3s1DZJHN_AG7RQzaVeKLWpB7oEtrrsTFeVVOgaLu83-_Sa2JzQ527GoQ1pOmROjMIpidigOgJJ7MqRr6rXKhfMYdvn_77zRWFnTGbur3iBN8Y7UNA'
+  userProfile: 'https://lh3.googleusercontent.com/aida/AEtjO1UZtBylDoJeNa4wrPfX3L8P5O-VdtdhamzWfNerZWMSw7ZbnQhXf5FhOxXNMc8cE23CFGxVT_B2fdGWd6vEwL0UlrzWQmnyfS_jKcdtKcEct0xxbYMj84a3l_IOQ7-To-7XO0STHNW8esD3o18Ixdz1o8vMa4vz2lmJarOVRX3Yiy9DuJKYbK75dTo62Ve5PwJpE4w8GEWaSZhefPgVkkFHffY7OtKpY9rwK4H20ud2R0_w_aOrzf0GJbOS'
 };
 
 export const INITIAL_COPILOT_MESSAGES: CopilotMessage[] = [
@@ -77,14 +64,14 @@ export const INITIAL_COPILOT_MESSAGES: CopilotMessage[] = [
     id: 'm1',
     sender: 'user',
     time: '11:25 AM',
-    text: 'What was Dr. Sarah’s consensus on the deployment timeline?'
+    text: 'What was the team consensus on the deployment timeline?'
   },
   {
     id: 'm2',
     sender: 'aura',
     time: '11:25 AM',
-    text: 'Dr. Sarah Chen aligned the rollout for Friday 5:00 PM. She confirmed the staging validation must pass automated security checks before public release.',
-    highlightWords: ['Friday 5:00 PM', 'staging validation', 'automated security checks'],
+    text: 'The architecture team aligned the rollout target for Friday 5:00 PM after automated staging checks pass.',
+    highlightWords: ['Friday 5:00 PM', 'staging checks'],
     actions: ['Add to Notes', 'Copy', 'Share']
   }
 ];
@@ -93,46 +80,35 @@ export const INITIAL_SMART_HIGHLIGHTS: SmartHighlight[] = [
   {
     id: 'hl-1',
     meetingId: 'meet-1',
-    text: 'Approved Raft-based distributed quorum across regional cluster nodes',
+    text: 'Approved distributed Raft consensus quorum across multi-region nodes',
     category: 'decision',
-    speaker: 'Dr. Sarah Chen',
-    time: '18:14',
+    speaker: 'Sarah C. (Lead Architect)',
+    time: '11:38 AM',
     confidence: 98,
     isPinned: true,
-    keywords: ['Approved', 'Raft quorum', 'Regional nodes']
+    keywords: ['Approved', 'Raft quorum', 'Multi-region']
   },
   {
     id: 'hl-2',
     meetingId: 'meet-1',
-    text: 'Configured heartbeat failover timeout strictly at 120ms threshold',
+    text: 'Configured failover timeout threshold strictly at 120ms',
     category: 'decision',
-    speaker: 'Alex Vance',
-    time: '18:22',
-    confidence: 95,
+    speaker: 'Alex V. (Platform Lead)',
+    time: '11:42 AM',
+    confidence: 96,
     isPinned: true,
-    keywords: ['Failover timeout', '120ms', 'Configured']
+    keywords: ['Failover', '120ms', 'Configured']
   },
   {
     id: 'hl-3',
     meetingId: 'meet-1',
-    text: 'Zero-downtime release notes must be published to team wiki before staging cutover',
+    text: 'Publish release documentation and automated rollback runbook to wiki',
     category: 'action_item',
-    speaker: 'Prerna',
-    time: '18:31',
-    confidence: 93,
+    speaker: 'Prerna (You)',
+    time: '11:50 AM',
+    confidence: 94,
     isPinned: false,
-    keywords: ['Zero-downtime', 'Release notes', 'Wiki']
-  },
-  {
-    id: 'hl-4',
-    meetingId: 'meet-1',
-    text: 'Pre-flight stress verification scheduled for Friday 5:00 PM sign-off',
-    category: 'key_phrase',
-    speaker: 'Dr. Sarah Chen',
-    time: '18:39',
-    confidence: 91,
-    isPinned: false,
-    keywords: ['Stress verification', 'Friday 5:00 PM', 'Sign-off']
+    keywords: ['Runbook', 'Wiki', 'Documentation']
   }
 ];
 
@@ -151,41 +127,38 @@ export const ALL_MEETINGS: MeetingItem[] = [
     date: 'Today',
     time: '11:30 AM – 12:15 PM',
     duration: '45 mins',
-    participantCount: 5,
+    participantCount: 4,
     status: 'live',
     aiAssistantStatus: 'AI Assistant Attending',
-    summary: 'Aligned core multi-region replication architecture and finalized client failover timeouts. Confirmed staging deployment schedule for Friday afternoon with automated rollback triggers.',
+    summary: 'Aligned multi-region replication architecture and finalized failover timeouts. Confirmed staging deployment schedule with automated rollback policies.',
     decisions: [
       'Approved Raft-based distributed quorum for regional nodes',
       'Configured heartbeat failover timeout to 120ms',
       'Scheduled deployment staging sign-off for Friday 5:00 PM'
     ],
     actionItems: [
-      'Alex M. to verify fallback node configuration by Friday noon',
-      'Prerna to review automated rollback policies in staging',
-      'Publish zero-downtime release notes to team wiki'
+      'Verify fallback node configuration before Friday noon',
+      'Review automated rollback policies in staging environment',
+      'Publish zero-downtime release notes to team workspace'
     ],
     importantMoments: [
-      { time: '11:34 AM', text: 'Sarah outlined new multi-region failover strategy' },
-      { time: '11:42 AM', text: 'Alex demonstrated cluster benchmark metrics' },
-      { time: '11:58 AM', text: 'Consensus reached on Friday deployment target' }
+      { time: '11:34 AM', text: 'Multi-region failover strategy alignment' },
+      { time: '11:42 AM', text: 'Cluster benchmark telemetry review' }
     ],
     transcript: [
-      { speaker: 'Dr. Sarah Chen', time: '11:31 AM', text: 'Welcome everyone. Today we are locking in our multi-region replication parameters before the release.' },
-      { speaker: 'Alex Vance', time: '11:33 AM', text: 'Telemetry tests look solid across all staging instances. Heartbeat latencies are well within budget.' },
-      { speaker: 'Prerna', time: '11:36 AM', text: 'Aura is actively logging our action items and key decisions for review.' },
-      { speaker: 'Dr. Sarah Chen', time: '11:45 AM', text: 'Perfect. Let’s make sure tenant security invariants are strictly maintained throughout.' }
+      { speaker: 'Sarah C.', time: '11:31 AM', text: 'Welcome team. Today we are finalizing multi-region replication parameters.' },
+      { speaker: 'Alex V.', time: '11:33 AM', text: 'Telemetry tests look solid across staging instances.' },
+      { speaker: 'Prerna (You)', time: '11:36 AM', text: 'Aura is actively logging decisions and action items.' }
     ],
-    notes: 'Key architectural objectives met. Team agreed on unified staging testing protocol before production cutover.',
-    project: 'Core Platform',
-    tags: ['Architecture', 'Deployment', 'Multi-region'],
+    notes: 'Key architectural objectives met. Team agreed on unified staging protocols.',
+    project: 'Core Systems',
+    tags: ['Architecture', 'Deployment', 'Infrastructure'],
     isAiAttended: true,
     participants: [
-      { id: 'p1', name: 'Dr. Sarah Chen', role: 'Lead Architect', avatar: BRAND_ASSETS.speakerSarah, isHost: true },
-      { id: 'p2', name: 'Alex Vance', role: 'Platform Engineer', avatar: BRAND_ASSETS.attendeeAlex },
-      { id: 'p3', name: 'Prerna', role: 'Infrastructure Lead', avatar: BRAND_ASSETS.userProfile },
-      { id: 'p4', name: 'Elena Rostova', role: 'DevOps Specialist', avatar: BRAND_ASSETS.speakerSarah },
-      { id: 'p5', name: 'Marcus Brody', role: 'Security Reviewer', avatar: BRAND_ASSETS.attendeeAlex }
+      { id: 'p1', name: 'Prerna (You)', role: 'Infrastructure Lead', isHost: true },
+      { id: 'p2', name: 'Sarah C.', role: 'Lead Architect' },
+      { id: 'p3', name: 'Alex V.', role: 'Platform Engineer' },
+      { id: 'p4', name: 'Elena R.', role: 'DevOps Lead' }
     ]
   },
   {
@@ -195,31 +168,26 @@ export const ALL_MEETINGS: MeetingItem[] = [
     date: 'Today',
     time: '2:30 PM – 3:15 PM',
     duration: '45 mins',
-    participantCount: 4,
+    participantCount: 3,
     status: 'upcoming',
     aiAssistantStatus: 'AI Assistant Ready',
-    summary: 'Evaluating high-fidelity mobile navigation prototypes, dark mode accessibility ratios, and frictionless meeting entry workflows.',
+    summary: 'Evaluating high-fidelity mobile navigation prototypes, dark mode contrast ratios, and frictionless meeting workflows.',
     decisions: [
-      'Approved 5-section bottom navigation hierarchy',
-      'Adopted clean slate elevation for cards with minimal glow'
+      'Approved 5-section primary navigation hierarchy',
+      'Adopted clean dark slate glass design system'
     ],
     actionItems: [
       'Finalize icon set and accessibility contrast audit',
       'Deliver interactive prototype for executive review'
     ],
-    importantMoments: [
-      { time: 'Scheduled', text: 'Review mobile usability findings' },
-      { time: 'Scheduled', text: 'Sign-off on bottom navigation design' }
-    ],
-    notes: 'Prepare notes on user feedback collected during the beta testing cohort.',
+    notes: 'Prepare notes on user feedback collected during beta testing.',
     project: 'Mobile UX',
     tags: ['Design', 'Mobile', 'Usability'],
     isAiAttended: true,
     participants: [
-      { id: 'p1', name: 'Prerna', role: 'Infrastructure Lead', avatar: BRAND_ASSETS.userProfile, isHost: true },
-      { id: 'p2', name: 'Maya Lin', role: 'Product Designer', avatar: BRAND_ASSETS.speakerSarah },
-      { id: 'p3', name: 'Jordan Hayes', role: 'Design Lead', avatar: BRAND_ASSETS.attendeeAlex },
-      { id: 'p4', name: 'Claire Dupont', role: 'UX Researcher', avatar: BRAND_ASSETS.speakerSarah }
+      { id: 'p1', name: 'Prerna (You)', role: 'Infrastructure Lead', isHost: true },
+      { id: 'p2', name: 'Maya L.', role: 'Product Designer' },
+      { id: 'p3', name: 'Jordan H.', role: 'Design Lead' }
     ]
   },
   {
@@ -229,7 +197,7 @@ export const ALL_MEETINGS: MeetingItem[] = [
     date: 'Tomorrow',
     time: '10:00 AM – 11:00 AM',
     duration: '60 mins',
-    participantCount: 8,
+    participantCount: 4,
     status: 'upcoming',
     aiAssistantStatus: 'AI Assistant Scheduled',
     summary: 'Reviewing quarterly goals, cross-team milestone dependencies, and enterprise customer expansion roadmap.',
@@ -243,9 +211,9 @@ export const ALL_MEETINGS: MeetingItem[] = [
     tags: ['Roadmap', 'Leadership', 'Q4'],
     isAiAttended: true,
     participants: [
-      { id: 'p1', name: 'David Kim', role: 'VP Engineering', avatar: BRAND_ASSETS.attendeeAlex, isHost: true },
-      { id: 'p2', name: 'Dr. Sarah Chen', role: 'Lead Architect', avatar: BRAND_ASSETS.speakerSarah },
-      { id: 'p3', name: 'Prerna', role: 'Infrastructure Lead', avatar: BRAND_ASSETS.userProfile }
+      { id: 'p1', name: 'David K.', role: 'VP Engineering', isHost: true },
+      { id: 'p2', name: 'Prerna (You)', role: 'Infrastructure Lead' },
+      { id: 'p3', name: 'Sarah C.', role: 'Lead Architect' }
     ]
   },
   {
@@ -255,75 +223,31 @@ export const ALL_MEETINGS: MeetingItem[] = [
     date: 'Yesterday',
     time: '3:00 PM – 3:45 PM',
     duration: '45 mins',
-    participantCount: 6,
+    participantCount: 4,
     status: 'completed',
     aiAssistantStatus: 'AI Summary Ready',
-    summary: 'Analyzed distributed table partition benchmarks. Decoupled read replicas from primary transactional nodes to prevent lock contention under peak workload.',
+    summary: 'Analyzed distributed table partition benchmarks. Decoupled read replicas from primary transactional nodes to prevent lock contention.',
     decisions: [
       'Adopted partitioned hash ring architecture for horizontal scale',
-      'Enforced immutable audit log streaming to encrypted cold storage',
-      'Agreed on zero-downtime database indexing window'
+      'Enforced immutable audit log streaming to encrypted storage'
     ],
     actionItems: [
-      'Run stress test with 10M synthetic records',
-      'Update query routing middleware documentation',
-      'Audit token access permissions for data analytics team',
-      'Benchmark memory footprint under 50k concurrent writes'
-    ],
-    importantMoments: [
-      { time: '3:12 PM', text: 'Elena presented latency bottleneck graphs' },
-      { time: '3:28 PM', text: 'Agreement on read-replica decoupling strategy' },
-      { time: '3:40 PM', text: 'Action items assigned across infrastructure leads' }
+      'Run stress test with synthetic workload',
+      'Update query routing middleware documentation'
     ],
     transcript: [
-      { speaker: 'Elena Rostova', time: '3:02 PM', text: 'We observed query latency spikes during peak reporting hours.' },
-      { speaker: 'Dr. Sarah Chen', time: '3:08 PM', text: 'Decoupling the read replicas from primary write paths should alleviate this immediately.' },
-      { speaker: 'Alex Vance', time: '3:20 PM', text: 'Agreed. Staging tests confirmed a 40% reduction in query queue times.' }
+      { speaker: 'Elena R.', time: '3:02 PM', text: 'Query latency spikes observed during peak hours.' },
+      { speaker: 'Sarah C.', time: '3:08 PM', text: 'Decoupling read replicas from primary write paths alleviates contention.' }
     ],
-    notes: 'Full technical summary generated by Aura. High consensus reached across all participants.',
+    notes: 'Full technical summary generated by Aura. Consensus reached across all participants.',
     project: 'Data Infrastructure',
-    tags: ['Database', 'Optimization', 'Performance'],
+    tags: ['Database', 'Performance'],
     isAiAttended: true,
     participants: [
-      { id: 'p1', name: 'Elena Rostova', role: 'DevOps Specialist', avatar: BRAND_ASSETS.speakerSarah, isHost: true },
-      { id: 'p2', name: 'Dr. Sarah Chen', role: 'Lead Architect', avatar: BRAND_ASSETS.speakerSarah },
-      { id: 'p3', name: 'Alex Vance', role: 'Platform Engineer', avatar: BRAND_ASSETS.attendeeAlex },
-      { id: 'p4', name: 'Prerna', role: 'Infrastructure Lead', avatar: BRAND_ASSETS.userProfile }
-    ]
-  },
-  {
-    id: 'meet-5',
-    title: 'Security Compliance & Data Governance Review',
-    platform: 'AuraMeet',
-    date: 'Sep 21, 2026',
-    time: '1:00 PM – 1:45 PM',
-    duration: '45 mins',
-    participantCount: 5,
-    status: 'completed',
-    aiAssistantStatus: 'AI Summary Ready',
-    summary: 'Completed annual SOC2 compliance readiness checklist. Confirmed end-to-end encryption keys and air-gapped tenant memory isolation guidelines.',
-    decisions: [
-      'Approved updated credential rotation policy for all service accounts',
-      'Verified zero data leakage between customer enterprise workspaces',
-      'Enabled automated vulnerability reporting in CI/CD pipeline'
-    ],
-    actionItems: [
-      'Submit audit attestation documents to external assessor',
-      'Conduct follow-up review on encrypted backup retention',
-      'Review IAM permissions for third-party integrations'
-    ],
-    importantMoments: [
-      { time: '1:10 PM', text: 'Security lead reviewed compliance scorecard' },
-      { time: '1:35 PM', text: 'Unanimous sign-off on updated rotation policy' }
-    ],
-    notes: 'Audit readiness achieved with no outstanding high-severity items.',
-    project: 'Security & Governance',
-    tags: ['Security', 'Compliance', 'Audit'],
-    isAiAttended: true,
-    participants: [
-      { id: 'p1', name: 'Marcus Brody', role: 'Security Reviewer', avatar: BRAND_ASSETS.attendeeAlex, isHost: true },
-      { id: 'p2', name: 'Dr. Sarah Chen', role: 'Lead Architect', avatar: BRAND_ASSETS.speakerSarah },
-      { id: 'p3', name: 'Prerna', role: 'Infrastructure Lead', avatar: BRAND_ASSETS.userProfile }
+      { id: 'p1', name: 'Elena R.', role: 'DevOps Specialist', isHost: true },
+      { id: 'p2', name: 'Sarah C.', role: 'Lead Architect' },
+      { id: 'p3', name: 'Alex V.', role: 'Platform Engineer' },
+      { id: 'p4', name: 'Prerna (You)', role: 'Infrastructure Lead' }
     ]
   }
 ];
@@ -332,32 +256,30 @@ export const BRAIN_SECTIONS = {
   recentContext: [
     { title: 'Multi-Region Replication Rollout', time: 'Updated 20 mins ago', summary: 'Staging deployment target scheduled for Friday 5:00 PM with 120ms failover timeout.' },
     { title: 'Read-Replica Query Decoupling', time: 'Updated yesterday', summary: 'Table partition benchmarks achieved 40% reduction in query queue latencies.' },
-    { title: 'Security Attestation Sign-off', time: 'Updated 2 days ago', summary: 'All service account credentials rotated; end-to-end encryption validated.' }
+    { title: 'Security Attestation Sign-off', time: 'Updated 2 days ago', summary: 'Service account credentials rotated; encryption validated.' }
   ],
   projects: [
-    { name: 'Core Platform 2.0', meetingsCount: 14, lastActive: 'Today' },
+    { name: 'Core Systems 2.0', meetingsCount: 14, lastActive: 'Today' },
     { name: 'Data Infrastructure', meetingsCount: 8, lastActive: 'Yesterday' },
-    { name: 'Security & Compliance', meetingsCount: 6, lastActive: 'Sep 21' },
+    { name: 'Security & Governance', meetingsCount: 6, lastActive: 'Sep 21' },
     { name: 'Mobile UX Redesign', meetingsCount: 5, lastActive: 'Today' }
   ],
   importantPeople: [
-    { name: 'Dr. Sarah Chen', role: 'Lead Architect', meetingsShared: 18, avatar: BRAND_ASSETS.speakerSarah },
-    { name: 'Alex Vance', role: 'Platform Engineer', meetingsShared: 12, avatar: BRAND_ASSETS.attendeeAlex },
-    { name: 'Elena Rostova', role: 'DevOps Specialist', meetingsShared: 9, avatar: BRAND_ASSETS.speakerSarah },
-    { name: 'Marcus Brody', role: 'Security Reviewer', meetingsShared: 7, avatar: BRAND_ASSETS.attendeeAlex }
+    { name: 'Sarah C.', role: 'Lead Architect', meetingsShared: 18 },
+    { name: 'Alex V.', role: 'Platform Engineer', meetingsShared: 12 },
+    { name: 'Elena R.', role: 'DevOps Lead', meetingsShared: 9 },
+    { name: 'Marcus B.', role: 'Security Lead', meetingsShared: 7 }
   ],
   decisions: [
     { text: 'Approved Raft-based distributed quorum for regional nodes', meeting: 'Distributed Systems Architecture Sync', date: 'Today' },
     { text: 'Scheduled deployment staging sign-off for Friday 5:00 PM', meeting: 'Distributed Systems Architecture Sync', date: 'Today' },
-    { text: 'Adopted partitioned hash ring architecture for horizontal scale', meeting: 'Database Sharding & Query Optimization', date: 'Yesterday' },
-    { text: 'Approved updated credential rotation policy for all service accounts', meeting: 'Security Compliance & Data Governance', date: 'Sep 21' }
+    { text: 'Adopted partitioned hash ring architecture for horizontal scale', meeting: 'Database Sharding & Query Optimization', date: 'Yesterday' }
   ],
-  topics: ['Architecture', 'Deployment', 'Database', 'Security', 'Mobile UX', 'Failover', 'Compliance', 'Performance'],
+  topics: ['Architecture', 'Deployment', 'Database', 'Security', 'Mobile UX', 'Failover', 'Performance'],
   preferences: [
     { label: 'Automatic AI Attendance', enabled: true, desc: 'Let Aura attend meetings when you have conflicts' },
     { label: 'Executive Summaries', enabled: true, desc: 'Generate high-level summaries for leadership review' },
-    { label: 'Action Item Tracking', enabled: true, desc: 'Extract and sync follow-ups to your personal workspace' },
-    { label: 'Private Tenant Isolation', enabled: true, desc: 'Enforce strict memory partition for your user account' }
+    { label: 'Action Item Tracking', enabled: true, desc: 'Extract and sync follow-ups to your workspace' }
   ]
 };
 
@@ -367,7 +289,7 @@ export const USER_PROFILE_DATA = {
   role: 'Infrastructure Lead',
   department: 'Core Systems Engineering',
   avatar: BRAND_ASSETS.userProfile,
-  membership: 'AuraMeet Enterprise',
+  membership: 'Aura Enterprise',
   stats: {
     meetingsAttended: 42,
     aiHoursSaved: '18.5 hrs',

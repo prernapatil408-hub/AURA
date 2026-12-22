@@ -1,0 +1,17 @@
+{
+  "short_name": "Aura",
+  "name": "Aura - AI Meeting Intelligence",
+  "icons": [
+    {
+      "src": "https://lh3.googleusercontent.com/aida/AEtjO1WYZZ1EqEQkIKaJfSBRLb84iDRvv_YvM-Df3CjgtY0QXYOSjnZ6hxlJEhTBI2uhxre9sBMwHQB5b1zBqkPI4Tqr5zZ-NLbqYmrBhZC2_3erl-pwHsPf09iz6VmiH3yNAOlolKrS-mpA1HnxPDm2uUUYEjp5vj1uJiv8u60LcyUdy_iG_O6IO35doZd0Yr60cdyVQRXJyb4ZDCubGXZ-Tp0o4mvQan9BkPs9WuKE3gdS16AKj5-_EMMckPN8",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "display": "standalone",
+  "orientation": "portrait"
+}

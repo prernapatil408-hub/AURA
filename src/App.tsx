@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ALL_MEETINGS, MeetingItem, PlatformType } from './data/mockData';
 import { BottomNav, NavTab } from './components/BottomNav';
 import { ScreenMeetingsDashboard } from './components/ScreenMeetingsDashboard';
@@ -17,7 +17,6 @@ import { AskAuraModal } from './components/modals/AskAuraModal';
 import { NewMeetingModal } from './components/modals/NewMeetingModal';
 import { ScheduleMeetingModal } from './components/modals/ScheduleMeetingModal';
 import { JoinWithCodeModal } from './components/modals/JoinWithCodeModal';
-import { MeetingReminderToast } from './components/MeetingReminderToast';
 import { Toast } from './components/Toast';
 
 export default function App() {
@@ -36,10 +35,7 @@ export default function App() {
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
   const [isJoinCodeOpen, setIsJoinCodeOpen] = useState(false);
 
-  // 5-minute pre-meeting reminder toast alert state
-  const [reminderMeeting, setReminderMeeting] = useState<MeetingItem | null>(null);
-
-  // Toast alert state
+  // Global Toast alert state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastType, setToastType] = useState<'success' | 'info' | 'warning'>('success');
 
@@ -51,22 +47,8 @@ export default function App() {
     }, 2500);
   };
 
-  // Automated 5-minute pre-meeting reminder trigger
-  useEffect(() => {
-    // If not currently in a live meeting, find the earliest upcoming meeting
-    const upcoming = meetings.find((m) => m.status === 'upcoming');
-    if (upcoming && !activeLiveMeeting) {
-      // Trigger a 5-minute pre-meeting toast alert after 3 seconds
-      const timer = setTimeout(() => {
-        setReminderMeeting(upcoming);
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [meetings, activeLiveMeeting]);
-
   // Actions
   const handleJoinMeeting = (meeting: MeetingItem) => {
-    setReminderMeeting(null);
     setActiveLiveMeeting(meeting);
     showToast(`Joined ${meeting.title}`);
   };
@@ -85,6 +67,7 @@ export default function App() {
       summary: 'Instant meeting initiated with Aura Assistant listening and summarizing in real-time.',
       decisions: [],
       actionItems: [],
+      transcript: [],
       participants: [
         {
           id: 'p1',
@@ -132,17 +115,23 @@ export default function App() {
     setIsAskAuraOpen(true);
   };
 
+  const handleUpdateMeetingTranscript = (meetingId: string, newSentence: string, speaker: string) => {
+    setMeetings((prev) =>
+      prev.map((m) => {
+        if (m.id === meetingId) {
+          const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          const updatedTranscript = [...(m.transcript || []), { speaker, time, text: newSentence }];
+          return { ...m, transcript: updatedTranscript };
+        }
+        return m;
+      })
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-[#0b0f17] text-[#f8fafc] font-sans flex flex-col relative selection:bg-[#38bdf8]/30">
+    <div className="min-h-screen bg-[#090d16] text-[#f8fafc] font-sans flex flex-col relative selection:bg-sky-500/30">
       {/* Global standard Toast */}
       <Toast message={toastMessage} type={toastType} />
-
-      {/* 5-minute pre-meeting reminder toast with immediate Join Now action */}
-      <MeetingReminderToast
-        meeting={reminderMeeting}
-        onJoin={handleJoinMeeting}
-        onDismiss={() => setReminderMeeting(null)}
-      />
 
       {/* If in active live meeting, render full screen live video interface */}
       {activeLiveMeeting ? (
@@ -153,6 +142,7 @@ export default function App() {
             showToast('Left meeting. Summary saved to Notes & Brain.');
           }}
           onShowToast={showToast}
+          onAddLiveSpeech={handleUpdateMeetingTranscript}
         />
       ) : (
         <>
@@ -168,7 +158,6 @@ export default function App() {
                 onViewMeetingDetail={(m) => setSelectedMeetingDetail(m)}
                 onAskAura={handleOpenAskAura}
                 onShowToast={showToast}
-                onTriggerReminder={(m) => setReminderMeeting(m)}
               />
             )}
 
@@ -203,13 +192,12 @@ export default function App() {
             )}
           </div>
 
-          {/* Exactly Five Primary Sections Bottom Navigation */}
+          {/* Bottom Navigation */}
           <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
         </>
       )}
 
       {/* MODALS */}
-      {/* 1. Meeting Detail Modal (Overview, Transcript, Notes, Action Items, AI) */}
       <MeetingDetailModal
         isOpen={!!selectedMeetingDetail}
         meeting={selectedMeetingDetail}
@@ -222,7 +210,6 @@ export default function App() {
         onShowToast={showToast}
       />
 
-      {/* 2. Ask Aura Assistant Modal */}
       <AskAuraModal
         isOpen={isAskAuraOpen}
         onClose={() => {
@@ -233,21 +220,18 @@ export default function App() {
         onShowToast={showToast}
       />
 
-      {/* 3. New Meeting Modal (+ New Meeting) */}
       <NewMeetingModal
         isOpen={isNewMeetingOpen}
         onClose={() => setIsNewMeetingOpen(false)}
         onStartMeeting={handleStartInstantMeeting}
       />
 
-      {/* 4. Schedule Meeting Modal */}
       <ScheduleMeetingModal
         isOpen={isScheduleOpen}
         onClose={() => setIsScheduleOpen(false)}
         onSchedule={handleScheduleMeeting}
       />
 
-      {/* 5. Join With Code Modal */}
       <JoinWithCodeModal
         isOpen={isJoinCodeOpen}
         onClose={() => setIsJoinCodeOpen(false)}
